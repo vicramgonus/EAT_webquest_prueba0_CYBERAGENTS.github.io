@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De mi móvil a Instagram · origen y destino</title>
+<style>
+  :root{
+    --ink:#2b2236;
+    --paper:#fffdf7;
+    --rose:#ffd3e2;
+    --peach:#ffe1bf;
+    --mint:#d9f4d9;
+    --sky:#d8ecff;
+    --lav:#e4dcff;
+    --yellow:#fff1a8;
+    --panel:#ffffff;
+    --shadow:4px 5px 0 var(--ink);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#fff8f0 0%,#fffdf7 100%);color:var(--ink);font:16px/1.35 "Trebuchet MS", system-ui, sans-serif}
+  main{max-width:1180px;margin:auto;padding:18px}
+  .hero{background:linear-gradient(135deg,#fff 0%,#fff4cf 100%);border:3px solid var(--ink);border-radius:28px;padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-30px;top:-24px;width:160px;height:160px;background:radial-gradient(circle,#ffd5e0 0%,#ffd5e000 70%)}
+  .tag{display:inline-block;background:#ffe776;border:2px solid var(--ink);border-radius:999px;padding:6px 12px;font-weight:900;font-size:13px;letter-spacing:.04em}
+  h1{margin:10px 0 8px;font-size:clamp(32px,5vw,56px);line-height:1.02}
+  .subtitle{margin:0;font-size:18px;max-width:800px}
+  .mini-route{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;font-weight:800}
+  .pill{border:2px solid var(--ink);border-radius:999px;background:#fff;padding:8px 12px;box-shadow:2px 3px 0 var(--ink)}
+  .arrow{font-size:24px;font-weight:900}
+
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 12px}
+  .btn{border:2px solid var(--ink);border-radius:999px;background:var(--yellow);padding:10px 16px;font:inherit;font-weight:900;cursor:pointer;box-shadow:2px 3px 0 var(--ink)}
+  .btn.secondary{background:#fff}
+  .btn:active{transform:translateY(1px)}
+
+  .board{display:grid;grid-template-columns:1.1fr .55fr 1.1fr;gap:14px;align-items:start;margin-top:10px}
+  .panel{background:var(--panel);border:3px solid var(--ink);border-radius:24px;box-shadow:var(--shadow);padding:14px}
+  .panel h2{margin:2px 0 10px;font-size:24px}
+  .panel p.lead{margin:0 0 10px;color:#5b516a}
+
+  .stack{display:grid;gap:10px}
+  .layer{border:3px solid var(--ink);border-radius:18px;padding:12px;background:#fff;box-shadow:2px 3px 0 var(--ink);cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+  .layer:hover{transform:translateY(-1px)}
+  .num{width:36px;height:36px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:#fff;font-weight:900}
+  .layer h3{margin:0 0 4px;font-size:18px;line-height:1.1}
+  .layer p{margin:0;font-size:14px}
+  .layer.active{outline:4px dashed var(--ink);outline-offset:3px}
+  .c0{background:var(--rose)} .c1{background:#ffd9cd} .c2{background:var(--peach)} .c3{background:var(--yellow)} .c4{background:var(--mint)} .c5{background:var(--sky)} .c6{background:var(--lav)}
+
+  .middle{display:flex;flex-direction:column;gap:12px;align-items:center;position:sticky;top:14px}
+  .flowbox,.detail{width:100%;background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:var(--shadow);padding:14px}
+  .flowbox h2,.detail h2{margin:0 0 8px;font-size:22px;text-align:center}
+  .flowline{display:grid;gap:8px}
+  .stage{border:2px solid var(--ink);border-radius:16px;padding:10px;background:#fff;text-align:center;font-weight:800}
+  .stage.active{background:#ffe776;transform:scale(1.02)}
+  .connector{font-size:26px;text-align:center;line-height:1}
+  .detail .big{font-size:40px;text-align:center;line-height:1}
+  .detail h3{margin:8px 0 6px;text-align:center;font-size:24px}
+  .detail p{margin:6px 0}
+  .detail .mini{font-size:14px;color:#5b516a}
+  .tcp{display:inline-block;background:#f1ebff;border:2px solid var(--ink);border-radius:999px;padding:6px 10px;font-weight:800;margin-top:6px}
+  .units{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+  .unit{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 10px;font-size:14px;font-weight:800}
+  .legend{margin-top:12px;padding:12px;border:2px dashed var(--ink);border-radius:18px;background:#fff7d4}
+  .legend b{display:block;margin-bottom:6px}
+  .footer-note{margin-top:14px;font-size:12px;color:#5b516a}
+
+  @media (max-width: 980px){
+    .board{grid-template-columns:1fr}
+    .middle{position:static}
+  }
+  @media print{
+    @page{size:A4 portrait;margin:11mm}
+    body{background:white}
+    main{max-width:none;padding:0}
+    .hero,.panel,.flowbox,.detail{box-shadow:none}
+    .controls{display:none}
+    .board{grid-template-columns:1fr .65fr 1fr;gap:10px}
+    .layer{padding:8px;gap:8px}
+    .layer h3{font-size:14px}
+    .layer p,.lead,.subtitle,.mini,.footer-note{font-size:11px}
+    .panel h2,.flowbox h2,.detail h2{font-size:18px}
+    .detail h3{font-size:18px}
+    .big{font-size:30px}
+    .mini-route{font-size:12px}
+    .pill{padding:5px 8px}
+    .legend{font-size:11px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="tag">INFOGRAFÍA INTERACTIVA</span>
+    <h1>📸 De mi móvil a Instagram</h1>
+    <p class="subtitle">La foto <b>baja por las capas</b> en el origen, cruza Internet y en el destino <b>se van quitando</b> esas capas hasta que vuelve a verse como imagen.</p>
+    <div class="mini-route" aria-hidden="true">
+      <span class="pill">Foto</span><span class="arrow">↓</span>
+      <span class="pill">Segmentos</span><span class="arrow">↓</span>
+      <span class="pill">Paquetes</span><span class="arrow">↓</span>
+      <span class="pill">Tramas y bits</span><span class="arrow">→</span>
+      <span class="pill">Internet</span><span class="arrow">→</span>
+      <span class="pill">Bits y tramas</span><span class="arrow">↑</span>
+      <span class="pill">Paquetes</span><span class="arrow">↑</span>
+      <span class="pill">Foto otra vez</span>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button class="btn" id="play">▶ Reproducir viaje</button>
+    <button class="btn secondary" id="stop">■ Parar</button>
+    <button class="btn secondary" id="reset">↺ Volver al inicio</button>
+  </div>
+
+  <section class="board">
+    <article class="panel">
+      <h2>ORIGEN · Mi móvil</h2>
+      <p class="lead">Aquí se <b>añaden</b> capas: esto se llama <b>encapsulación</b>.</p>
+      <div class="stack" id="source"></div>
+    </article>
+
+    <aside class="middle">
+      <div class="flowbox">
+        <h2>Viaje</h2>
+        <div class="flowline" id="flowline">
+          <div class="stage" id="fsrc">📱 Se prepara en el móvil</div>
+          <div class="connector">⬇</div>
+          <div class="stage" id="fnet">☁️ Viaja por Internet</div>
+          <div class="connector">⬇</div>
+          <div class="stage" id="fdst">📲 Llega al destino</div>
+        </div>
+      </div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+      <div class="legend">
+        <b>Idea clave</b>
+        En el origen la foto se va “empaquetando”. En el destino se va “desempaquetando”. Así viaja la información por la red.
+      </div>
+    </aside>
+
+    <article class="panel">
+      <h2>DESTINO · Instagram / otro móvil</h2>
+      <p class="lead">Aquí se <b>quitan</b> capas: esto se llama <b>desencapsulación</b>.</p>
+      <div class="stack" id="dest"></div>
+    </article>
+  </section>
+
+  <p class="footer-note">Simplificación didáctica para 2.º de ESO. La correspondencia con TCP/IP se muestra como apoyo visual y no reproduce todos los detalles reales de la infraestructura de Instagram.</p>
+</main>
+
+<script>
+const layers = [
+  {
+    name:'Aplicación', color:'c0', emoji:'📱', tcp:'Aplicación',
+    source:'Tú pulsas “publicar”. Instagram sabe que quiere enviar una foto y un mensaje al servidor.',
+    dest:'Instagram o el móvil del amigo recibe el contenido final y ya puede mostrar la publicación.',
+    what:'Foto y datos de la app'
+  },
+  {
+    name:'Presentación', color:'c1', emoji:'🔒', tcp:'Aplicación',
+    source:'La foto se prepara: puede comprimirse y protegerse con cifrado para que viaje segura.',
+    dest:'Se interpreta el formato y, si venía protegido, se recupera el contenido para poder verlo.',
+    what:'Datos preparados y protegidos'
+  },
+  {
+    name:'Sesión', color:'c2', emoji:'🤝', tcp:'Aplicación',
+    source:'Se mantiene la “conversación” entre tu móvil y el servicio mientras dura el intercambio.',
+    dest:'El sistema mantiene esa comunicación para terminar de recibir la información correctamente.',
+    what:'Comunicación en marcha'
+  },
+  {
+    name:'Transporte', color:'c3', emoji:'📦', tcp:'Transporte',
+    source:'TCP divide la información en trozos pequeños llamados segmentos para enviarlos mejor.',
+    dest:'Se juntan de nuevo los segmentos en el orden correcto y se comprueba si falta alguno.',
+    what:'Segmentos'
+  },
+  {
+    name:'Red', color:'c4', emoji:'🗺️', tcp:'Internet',
+    source:'IP añade las direcciones para que los paquetes sepan a dónde tienen que ir.',
+    dest:'Se comprueba que el paquete ha llegado al lugar correcto y se retira esa información de ruta.',
+    what:'Paquetes con dirección IP'
+  },
+  {
+    name:'Enlace', color:'c5', emoji:'📶', tcp:'Acceso a la red',
+    source:'Wi‑Fi o Ethernet envían la información al siguiente dispositivo cercano, como el router.',
+    dest:'Cada tramo local usa esta capa para entregar la información al siguiente dispositivo o al receptor.',
+    what:'Tramas'
+  },
+  {
+    name:'Física', color:'c6', emoji:'⚡', tcp:'Acceso a la red',
+    source:'Los datos salen como señales: ondas de radio, impulsos eléctricos o luz.',
+    dest:'El receptor capta esas señales y las convierte otra vez en bits para empezar a reconstruir el mensaje.',
+    what:'Bits y señales'
+  }
+];
+
+const source = document.getElementById('source');
+const dest = document.getElementById('dest');
+const detail = document.getElementById('detail');
+let selected = 0;
+let timer = null;
+
+function makeCard(layer, index, side){
+  const item = document.createElement('button');
+  item.className = `layer ${layer.color}`;
+  item.innerHTML = `<div class="num">${side==='source' ? index+1 : 7-index}</div><div><h3>${layer.emoji} ${layer.name}</h3><p>${side==='source' ? layer.source : layer.dest}</p></div>`;
+  item.addEventListener('click',()=>select(index));
+  return item;
+}
+
+layers.forEach((layer,i)=> source.appendChild(makeCard(layer,i,'source')));
+[...layers].reverse().forEach((layer,revIndex)=> {
+  const originalIndex = 6 - revIndex;
+  dest.appendChild(makeCard(layer,originalIndex,'dest'));
+});
+
+function select(index){
+  selected = index;
+  [...source.children].forEach((el,i)=> el.classList.toggle('active', i===index));
+  [...dest.children].forEach((el,i)=> el.classList.toggle('active', i===6-index));
+  document.getElementById('fsrc').classList.toggle('active', index <= 2);
+  document.getElementById('fnet').classList.toggle('active', index >= 3 && index <= 5);
+  document.getElementById('fdst').classList.toggle('active', index >= 4);
+  const l = layers[index];
+  detail.innerHTML = `
+    <div class="big">${l.emoji}</div>
+    <h2>${l.name}</h2>
+    <h3>¿Qué pasa aquí?</h3>
+    <p><b>En el origen:</b> ${l.source}</p>
+    <p><b>En el destino:</b> ${l.dest}</p>
+    <div style="text-align:center"><span class="tcp">TCP/IP: ${l.tcp}</span></div>
+    <div class="units"><span class="unit">Lo que viaja: ${l.what}</span></div>
+    <p class="mini">Paso ${index+1} de 7 en el origen · paso ${7-index} de 7 en el destino.</p>`;
+}
+
+function play(){
+  stop();
+  let i = 0;
+  select(0);
+  timer = setInterval(()=>{
+    i++;
+    if(i>=layers.length){ stop(); return; }
+    select(i);
+  }, 1700);
+}
+function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+function reset(){ stop(); select(0); }
+
+document.getElementById('play').addEventListener('click', play);
+document.getElementById('stop').addEventListener('click', stop);
+document.getElementById('reset').addEventListener('click', reset);
+select(0);
+</script>
+</body>
+</html>
